@@ -3,6 +3,7 @@ Usage: python3 render.py posts.json OUT_DIR
 posts.json: list of {"file": "2026-12-08.png", "kick": "...", "series": "optional red tag", "body": "<h1>..</h1><div class=orn>❦</div>...", "src": "optional source line"}
 Body building blocks: h1 (2 short lines, <br>), <div class=orn>❦</div>, <div class=card><ul><li><b>..</b> ..</li></ul></div>,
 <div class=grid><div class=cell><h3>..</h3><p><b>..</b> ..</p></div>x4</div>, <div class=note>.. <b>..</b></div>, <div class=lead>..</div>.
+Tamil text: wrap in <span class=tm>..</span> or <div class=tamil>..</div> (FreeSerif + ss07 = modern letter forms for லை னை னா ணா றா ளை ணை).
 Keep 3-5 bullets of max ~12 words. Render, then LOOK at every PNG to check nothing overlaps the footer.
 """
 import subprocess, pathlib, shutil, sys, json
@@ -45,7 +46,9 @@ td.up{{color:{RED};font-weight:700}}
 .note{{margin-top:22px;font-size:27px;color:#E9DFC6}}
 .note b{{color:{GOLDL}}}
 .foot{{position:absolute;left:0;right:0;bottom:60px;text-align:center}}
-.ta{{font-family:'FreeSerif';font-size:29px;color:{GOLDL};margin-bottom:12px}}
+.ta{{font-family:'FreeSerif';font-feature-settings:"ss07" 1;font-size:29px;color:{GOLDL};margin-bottom:12px}}
+.tm{{font-family:'FreeSerif';font-feature-settings:"ss07" 1}}
+.tamil{{font-family:'FreeSerif';font-feature-settings:"ss07" 1;font-size:40px;line-height:1.35;color:{GOLDL};margin-top:14px}}
 .bar{{font-size:21px;letter-spacing:1.5px;color:#CDBF98}}
 .bar span{{color:{GOLD};margin:0 12px}}
 .src{{font-size:15px;color:#A99B76;margin-top:10px}}
